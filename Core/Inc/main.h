@@ -34,10 +34,11 @@ extern "C" {
 /* USER CODE BEGIN Includes */
 #include <stdlib.h>
 #include "software_timer.h"
-#include "button_optimize.h"
 #include "scheduler.h"
 #include "common.h"
 #include "i2c-lcd.h"
+#include "tasks.h"
+#include "buttons.h"
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/
@@ -63,8 +64,12 @@ void Watchdog_Refresh ( void );
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define BUTTON_Pin GPIO_PIN_13
-#define BUTTON_GPIO_Port GPIOC
+#define BUTTON0_Pin GPIO_PIN_13
+#define BUTTON0_GPIO_Port GPIOC
+#define BUTTON1_Pin GPIO_PIN_0
+#define BUTTON1_GPIO_Port GPIOC
+#define BUTTON2_Pin GPIO_PIN_1
+#define BUTTON2_GPIO_Port GPIOC
 #define USART_TX_Pin GPIO_PIN_2
 #define USART_TX_GPIO_Port GPIOA
 #define USART_RX_Pin GPIO_PIN_3
