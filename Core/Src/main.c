@@ -36,10 +36,6 @@
 
 /* Private macro -------------------------------------------------------------*/
 /* USER CODE BEGIN PM */
-#define Test_HAL_Delay
-//#define Test_Timer
-//#define Test_Button
-//#define TEST_SCH
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
@@ -68,9 +64,6 @@ static void MX_I2C1_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-void task_toggle_LED (){
-	HAL_GPIO_TogglePin(LED_GREEN_GPIO_Port, LED_GREEN_Pin);
-}
 /* USER CODE END 0 */
 
 /**
@@ -111,51 +104,37 @@ int main(void)
 
   lcd_init();
   lcd_goto_XY(1, 0); // Dòng 1, cột 0
-  lcd_send_string("Hello World!");
+  lcd_send_string("1303");
+  lcd_goto_XY(2, 0); // Dòng 1, cột 0
+  lcd_send_string("2005");
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-#ifdef  Test_HAL_Delay
-  SCH_Add_Task(task_toggle_LED, 0, 10);
-  SCH_Add_Task(testButton, 0, 10);
+  SCH_Add_Task(timerRun, 0, 10); 
+
+  SCH_Add_Task(get_mode_button, 0, 10);
+//  SCH_Add_Task(test_mode_button, 0, 10);
+//  SCH_Add_Task(test_mode_button_long, 0, 10);
+
+  SCH_Add_Task(get_change_button, 0, 10);
+//  SCH_Add_Task(test_change_button, 0, 10);
+//  SCH_Add_Task(test_change_button_long, 0, 10);
+
+  SCH_Add_Task(get_set_button, 0, 10);
+//  SCH_Add_Task(test_set_button, 0, 10);
+//  SCH_Add_Task(test_set_button_long, 0, 10);
+
+  SCH_Add_Task(traffic_light, 0, 10);
+
+  SCH_Add_Task(task_toggle_LED2, 0, 3000);
+
+  timerSet(blink_timer, blink_dur);
   while (1)
   {
+
 	  SCH_Dispatch_Tasks();
-#endif 
 
-#ifdef	Test_Timer
-  timerSet(0, 4000);
-  while (1)
-  {
-	  if (timerFlag(0)){
-		  timerSet(0, 2000);
-		  HAL_GPIO_TogglePin(LED_GREEN_GPIO_Port, LED_GREEN_Pin);
-	  }
-#endif
-
-#ifdef	Test_Button
-  buttonsInitO(BUTTON_GPIO_Port, BUTTON_Pin);		//initialize button
-  while (1)
-  {
-	  buttonsFSMO1(0);
-	  if (buttonIsPressedO(0) || buttonIsPressedO(1) || buttonIsPressedO(2)){
-		 HAL_GPIO_TogglePin(LED_GREEN_GPIO_Port, LED_GREEN_Pin);
-	  }
-	  if (buttonIsHoldO(0) || buttonIsHoldO(1) || buttonIsHoldO(2)){
-		  HAL_GPIO_TogglePin(LED_GREEN_GPIO_Port, LED_GREEN_Pin);
-	  }
-#endif
-
-#ifdef TEST_SCH
-   SCH_Add_Task(task_toggle_LED, 0, 4000);
-//   SCH_Add_Task(buttonsFSMO1, 0, 10);
-   while (1) {
-//	   if (buttonIsPressedO(0) || buttonIsPressedO(1) || buttonIsPressedO(2)){
-//		   HAL_GPIO_TogglePin(LED_GREEN_GPIO_Port, LED_GREEN_Pin);
-//	   }
-	   SCH_Dispatch_Tasks();
-#endif
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -357,7 +336,13 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(LED_GREEN_GPIO_Port, LED_GREEN_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(LED_1_GPIO_Port, LED_1_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOB, A1_Pin|B1_Pin|A2_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOC, B2_Pin|LED_2_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin : BUTTON0_Pin */
   GPIO_InitStruct.Pin = BUTTON0_Pin;
@@ -365,24 +350,38 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(BUTTON0_GPIO_Port, &GPIO_InitStruct);
 
+  /*Configure GPIO pin : LED_1_Pin */
+  GPIO_InitStruct.Pin = LED_1_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(LED_1_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : A1_Pin B1_Pin A2_Pin */
+  GPIO_InitStruct.Pin = A1_Pin|B1_Pin|A2_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : B2_Pin LED_2_Pin */
+  GPIO_InitStruct.Pin = B2_Pin|LED_2_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+
   /*Configure GPIO pins : BUTTON1_Pin BUTTON2_Pin */
   GPIO_InitStruct.Pin = BUTTON1_Pin|BUTTON2_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
-
-  /*Configure GPIO pin : LED_GREEN_Pin */
-  GPIO_InitStruct.Pin = LED_GREEN_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(LED_GREEN_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
 }
 
 /* USER CODE BEGIN 4 */
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
-	timerRun();
+//	timerRun();
 	//getKeyInput();
 	SCH_Update();
 }

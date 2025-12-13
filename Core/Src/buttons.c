@@ -7,7 +7,7 @@
 
 #include "buttons.h"
 
-struct ButtonStruct button0 =
+struct ButtonStruct mode_button =
 {
 	{NORMAL_STATE, NORMAL_STATE, NORMAL_STATE, NORMAL_STATE},//keyBuffer
 	500,//timeOutForPressed = 500 * 20 ms = 10s
@@ -17,7 +17,7 @@ struct ButtonStruct button0 =
 	BUTTON0_Pin
 };
 
-struct ButtonStruct button1 =
+struct ButtonStruct change_button =
 {
 	{NORMAL_STATE, NORMAL_STATE, NORMAL_STATE, NORMAL_STATE},// keyBuffer
 	500,//timeOutForPressed = 500 * 20 ms = 10s
@@ -27,7 +27,7 @@ struct ButtonStruct button1 =
 	BUTTON1_Pin
 };
 
-struct ButtonStruct button2 =
+struct ButtonStruct set_button =
 {
 	{NORMAL_STATE, NORMAL_STATE, NORMAL_STATE, NORMAL_STATE}, //keyBuffer
 	500,//timeOutForPressed = 500 * 20 ms = 10s

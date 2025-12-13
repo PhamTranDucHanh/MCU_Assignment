@@ -13,7 +13,7 @@
 //BUTTON SETTING
 #define NORMAL_STATE 1
 #define PRESSED_STATE 0
-#define LONG_PRESSED 500 //ms
+#define LONG_PRESSED 1000 //ms
 
 struct ButtonStruct
 {
@@ -25,9 +25,9 @@ struct ButtonStruct
 	uint16_t PIN;
 };
 
-extern struct ButtonStruct button0;
-extern struct ButtonStruct button1;
-extern struct ButtonStruct button2;
+extern struct ButtonStruct mode_button;
+extern struct ButtonStruct change_button;
+extern struct ButtonStruct set_button;
 
 void getKeyInput(struct ButtonStruct* button);
 int isButtonPressed(struct ButtonStruct* button);

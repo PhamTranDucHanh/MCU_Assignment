@@ -33,12 +33,17 @@ extern "C" {
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+
 #include "software_timer.h"
 #include "scheduler.h"
 #include "common.h"
 #include "i2c-lcd.h"
 #include "tasks.h"
 #include "buttons.h"
+#include "traffic_light.h"
+#include "display.h"
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/
@@ -66,22 +71,30 @@ void Watchdog_Refresh ( void );
 /* Private defines -----------------------------------------------------------*/
 #define BUTTON0_Pin GPIO_PIN_13
 #define BUTTON0_GPIO_Port GPIOC
-#define BUTTON1_Pin GPIO_PIN_0
-#define BUTTON1_GPIO_Port GPIOC
-#define BUTTON2_Pin GPIO_PIN_1
-#define BUTTON2_GPIO_Port GPIOC
 #define USART_TX_Pin GPIO_PIN_2
 #define USART_TX_GPIO_Port GPIOA
 #define USART_RX_Pin GPIO_PIN_3
 #define USART_RX_GPIO_Port GPIOA
-#define LED_GREEN_Pin GPIO_PIN_5
-#define LED_GREEN_GPIO_Port GPIOA
+#define LED_1_Pin GPIO_PIN_5
+#define LED_1_GPIO_Port GPIOA
+#define A1_Pin GPIO_PIN_10
+#define A1_GPIO_Port GPIOB
+#define B2_Pin GPIO_PIN_7
+#define B2_GPIO_Port GPIOC
+#define LED_2_Pin GPIO_PIN_9
+#define LED_2_GPIO_Port GPIOC
+#define BUTTON1_Pin GPIO_PIN_8
+#define BUTTON1_GPIO_Port GPIOA
+#define BUTTON2_Pin GPIO_PIN_9
+#define BUTTON2_GPIO_Port GPIOA
 #define TMS_Pin GPIO_PIN_13
 #define TMS_GPIO_Port GPIOA
 #define TCK_Pin GPIO_PIN_14
 #define TCK_GPIO_Port GPIOA
-#define SWO_Pin GPIO_PIN_3
-#define SWO_GPIO_Port GPIOB
+#define B1_Pin GPIO_PIN_4
+#define B1_GPIO_Port GPIOB
+#define A2_Pin GPIO_PIN_6
+#define A2_GPIO_Port GPIOB
 /* USER CODE BEGIN Private defines */
 
 /* USER CODE END Private defines */
