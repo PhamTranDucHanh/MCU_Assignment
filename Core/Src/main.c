@@ -103,33 +103,23 @@ int main(void)
   SCH_Init();
 
   lcd_init();
-  lcd_goto_XY(1, 0); // Dòng 1, cột 0
-  lcd_send_string("1303");
-  lcd_goto_XY(2, 0); // Dòng 1, cột 0
-  lcd_send_string("2005");
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  SCH_Add_Task(timerRun, 0, 10); 
+  SCH_Add_Task(timerRun, 0, 10);              // Update software timers
 
-  SCH_Add_Task(get_mode_button, 0, 10);
-//  SCH_Add_Task(test_mode_button, 0, 10);
-//  SCH_Add_Task(test_mode_button_long, 0, 10);
+  SCH_Add_Task(get_mode_button, 0, 10);      // Read mode button input
 
-  SCH_Add_Task(get_change_button, 0, 10);
-//  SCH_Add_Task(test_change_button, 0, 10);
-//  SCH_Add_Task(test_change_button_long, 0, 10);
+  SCH_Add_Task(get_change_button, 0, 10);    // Read change button input
 
-  SCH_Add_Task(get_set_button, 0, 10);
-//  SCH_Add_Task(test_set_button, 0, 10);
-//  SCH_Add_Task(test_set_button_long, 0, 10);
+  SCH_Add_Task(get_set_button, 0, 10);       // Read set button input
 
-  SCH_Add_Task(traffic_light, 0, 10);
+  SCH_Add_Task(traffic_light, 0, 10);        // Traffic light state machine
 
-  SCH_Add_Task(task_toggle_LED2, 0, 3000);
+  SCH_Add_Task(task_toggle_LED2, 0, 3000);   // Toggle LED2 every 3 seconds
 
-  timerSet(blink_timer, blink_dur);
+  timerSet(blink_timer, blink_dur);          // Initialize blink timer
   while (1)
   {
 

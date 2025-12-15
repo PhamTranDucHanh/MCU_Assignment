@@ -178,12 +178,14 @@ void traffic_light(){
 		case MAN_RED:
 			displayAllRed();
 			if (isButtonPressed(&change_button)){
-				if(tempRed < 100) tempRed++;
+				if(tempRed == 100) tempRed = 1;
+				else tempRed++;
 				timerSet(time_out_timer, time_out_dur);
 				displayNumbers(tempRed, tempRed, fsm_current_state);
 			}
 			if (isButtonLongPressed(&change_button)){
-				if(tempRed > 1) tempRed--;
+				if(tempRed == 1) tempRed = 100;
+				else tempRed--;
 				timerSet(time_out_timer, time_out_dur);
 				displayNumbers(tempRed, tempRed, fsm_current_state);
 			}
@@ -210,12 +212,14 @@ void traffic_light(){
 		case MAN_GREEN:
 			displayAllGreen();
 			if (isButtonPressed(&change_button)){
-				if(tempGreen < 100) tempGreen++;
+				if(tempGreen == 100) tempGreen = 1;
+				else tempGreen++;
 				timerSet(time_out_timer, time_out_dur);
 				displayNumbers(tempGreen, tempGreen, fsm_current_state);
 			}
 			if (isButtonLongPressed(&change_button)){
-				if(tempGreen > 1) tempGreen--;
+				if(tempGreen == 1) tempGreen = 100;
+				else tempGreen--;
 				timerSet(time_out_timer, time_out_dur);
 				displayNumbers(tempGreen, tempGreen, fsm_current_state);
 			}
@@ -242,12 +246,14 @@ void traffic_light(){
 		case MAN_YELLOW:
 			displayAllYellow();
 			if (isButtonPressed(&change_button)){
-				if(tempYellow < 100) tempYellow++;
+				if(tempYellow == 100) tempYellow = 1;
+				else tempYellow++;
 				timerSet(time_out_timer, time_out_dur);
 				displayNumbers(tempYellow, tempYellow, fsm_current_state);
 			}
 			if (isButtonLongPressed(&change_button)){
-				if(tempYellow > 1) tempYellow--;
+				if(tempYellow == 1) tempYellow = 100;
+				else tempYellow--;
 				timerSet(time_out_timer, time_out_dur);
 				displayNumbers(tempYellow, tempYellow, fsm_current_state);
 			}
