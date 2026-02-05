@@ -61,4 +61,6 @@ For more details and the full implementation of this scheduler, check out the Gi
 
 
 ## Traffic light finite state machine
+<img width="1500" height="800" alt="image" src="https://github.com/user-attachments/assets/86e4efd5-6437-44c3-9846-4ef7a2803f05" />
+
 The explanations for all the states and transitions of this system’s FSM are compiled in the report, which is referenced by the Google Drive link above.
